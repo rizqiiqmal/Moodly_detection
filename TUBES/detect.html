@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodly - Deteksi Mood</title>
+    <link rel="stylesheet" href="css/style.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Tambahan style khusus untuk halaman detect */
+        .detection-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        #videoFeed {
+            border: 3px solid #ddd;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 640px; /* Batasi lebar video */
+            height: auto;
+            background-color: #000; /* Background hitam jika kamera belum aktif */
+        }
+        .controls button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #8A2BE2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+        .controls button:hover {
+            background-color: #7F00FF;
+        }
+        #detectedMoodText {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Moodly</h1>
+            <p>Your daily mood companion</p>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="active"><a href="detect.html"><i class="fas fa-camera"></i> Detect</a></li>
+                <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="graph.html"><i class="fas fa-chart-line"></i> Graph</a></li>
+                <li><a href="activities.html"><i class="fas fa-running"></i> Activities</a></li>
+                <li><a href="music.html"><i class="fas fa-music"></i> Music</a></li>
+            </ul>
+        </nav>
+
+        <main class="detect-page-content card">
+            <h2 class="section-title"><i class="fas fa-video"></i> Deteksi Mood Kamu Sekarang</h2>
+            <div class="detection-area">
+                <video id="videoFeed" autoplay muted playsinline></video>
+                <div class="controls">
+                    <button id="startDetection">Mulai Deteksi</button>
+                    <button id="stopDetection">Stop Deteksi</button>
+                </div>
+                <p>Status: <span id="detectionStatus">Kamera belum aktif.</span></p>
+                <p id="detectedMoodText">Mood Terdeteksi: <span id="moodResult">-</span></p>
+            </div>
+        </main>
+    </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+    <script defer src="js/detect.js"></script>
+</body>
+</html>

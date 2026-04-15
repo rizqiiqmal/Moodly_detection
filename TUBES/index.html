@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodly - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Moodly</h1>
+            <p>Your daily mood companion</p>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li class="active"><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="detect.html"><i class="fas fa-camera"></i> Detect</a></li>
+                <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="graph.html"><i class="fas fa-chart-line"></i> Graph</a></li>
+                <li><a href="activities.html"><i class="fas fa-running"></i> Activities</a></li>
+                <li><a href="music.html"><i class="fas fa-music"></i> Music</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content">
+            <section class="mood-summary-section card">
+                <h2 class="section-title"><i class="far fa-calendar-alt"></i> Today's Mood Summary</h2>
+                <p class="date-indicator" id="currentDateIndicator">Wednesday, June 4, 2025</p>
+                <div class="mood-visual">
+                    <div class="mood-icon-placeholder">
+                        <i class="far fa-smile" style="font-size: 48px; color: #8A2BE2;"></i> </div>
+                    <span class="mood-label">Neutral</span>
+                </div>
+                <p class="mood-status">Your mood has been recorded for today</p>
+            </section>
+
+            <aside class="sidebar-stats">
+                <section class="quick-stats-section card">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Quick Stats</h2>
+                    <div class="stat-item">
+                        <span class="stat-value">7 days</span>
+                        <span class="stat-label">Mood tracking streak</span>
+                        <span class="stat-period">This Week</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value highlight">Happy</span>
+                        <span class="stat-label">Most Common</span>
+                        <span class="stat-period">This month</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">2</span>
+                        <span class="stat-label">Total Recordings</span>
+                        <span class="stat-period">All time</span>
+                    </div>
+                </section>
+
+                <section class="daily-reminders-section card">
+                    <h2 class="section-title"><i class="far fa-bell"></i> Daily Reminders</h2>
+                    <p>Daily at 9:00 AM</p>
+                    <button class="enable-button"><i class="fas fa-bell"></i> Enable</button>
+                    <p class="reminder-info">Enable notifications to get daily mood check-in reminders</p>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

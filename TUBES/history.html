@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodly - Riwayat Mood</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Tambahan style khusus untuk halaman history (jika perlu) */
+        .history-list {
+            list-style: none;
+            padding: 0;
+        }
+        .history-item {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .history-item .mood-emoji {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+        .history-item .mood-details span {
+            display: block;
+        }
+        .history-item .mood-details .date {
+            font-weight: bold;
+            color: #333;
+        }
+        .history-item .mood-details .mood {
+            color: #555;
+        }
+        .history-item .mood-actions button {
+            background-color: transparent;
+            border: none;
+            color: #8A2BE2;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Moodly</h1>
+            <p>Your daily mood companion</p>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="detect.html"><i class="fas fa-camera"></i> Detect</a></li>
+                <li class="active"><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="graph.html"><i class="fas fa-chart-line"></i> Graph</a></li>
+                <li><a href="activities.html"><i class="fas fa-running"></i> Activities</a></li>
+                <li><a href="music.html"><i class="fas fa-music"></i> Music</a></li>
+            </ul>
+        </nav>
+
+        <main class="history-page-content card">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> Riwayat Mood Kamu</h2>
+            
+            <ul class="history-list">
+                <li class="history-item">
+                    <div style="display: flex; align-items: center;">
+                        <span class="mood-emoji">😊</span> <div class="mood-details">
+                            <span class="date">Rabu, 4 Juni 2025</span>
+                            <span class="mood">Mood: Senang</span>
+                        </div>
+                    </div>
+                    <div class="mood-actions">
+                        <button title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                        <button title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </li>
+                <li class="history-item">
+                    <div style="display: flex; align-items: center;">
+                        <span class="mood-emoji">😐</span>
+                        <div class="mood-details">
+                            <span class="date">Selasa, 3 Juni 2025</span>
+                            <span class="mood">Mood: Netral</span>
+                        </div>
+                    </div>
+                    <div class="mood-actions">
+                        <button title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                        <button title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </li>
+                <li class="history-item">
+                    <div style="display: flex; align-items: center;">
+                        <span class="mood-emoji">😢</span>
+                        <div class="mood-details">
+                            <span class="date">Senin, 2 Juni 2025</span>
+                            <span class="mood">Mood: Sedih</span>
+                        </div>
+                    </div>
+                    <div class="mood-actions">
+                        <button title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                        <button title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </li>
+                </ul>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script> </body>
+</html>

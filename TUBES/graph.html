@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodly - Grafik Mood</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Tambahan style khusus untuk halaman graph (jika perlu) */
+        .chart-container {
+            width: 100%;
+            height: 400px; /* Tinggi default untuk area chart */
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #777;
+        }
+        .filter-options {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .filter-options label {
+            font-weight: 500;
+        }
+        .filter-options select, .filter-options button {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Moodly</h1>
+            <p>Your daily mood companion</p>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="detect.html"><i class="fas fa-camera"></i> Detect</a></li>
+                <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+                <li class="active"><a href="graph.html"><i class="fas fa-chart-line"></i> Graph</a></li>
+                <li><a href="activities.html"><i class="fas fa-running"></i> Activities</a></li>
+                <li><a href="music.html"><i class="fas fa-music"></i> Music</a></li>
+            </ul>
+        </nav>
+
+        <main class="graph-page-content card">
+            <h2 class="section-title"><i class="fas fa-chart-pie"></i> Grafik Perkembangan Mood Kamu</h2>
+            
+            <div class="filter-options">
+                <label for="time-range">Pilih Rentang Waktu:</label>
+                <select id="time-range" name="time-range">
+                    <option value="weekly">Mingguan</option>
+                    <option value="monthly">Bulanan</option>
+                    <option value="all">Semua Waktu</option>
+                </select>
+                <button>Terapkan</button>
+            </div>
+
+            <div class="chart-container">
+                <p>Area Grafik Akan Muncul di Sini</p>
+                <p>(Misalnya, grafik garis tren mood atau diagram lingkaran persentase mood)</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script> </body>
+</html>

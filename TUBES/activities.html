@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodly - Saran Aktivitas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Style yang sudah ada di style.css mungkin sudah cukup, 
+           tapi ini untuk memastikan tampilan list aktivitas tetap baik. */
+        .activity-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Bikin jadi grid responsif */
+            gap: 20px;
+            padding: 0;
+            list-style: none;
+        }
+        .activity-item {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .activity-item h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #8A2BE2; /* Warna judul aktivitas ungu */
+        }
+        .activity-item p {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Moodly</h1>
+            <p>Your daily mood companion</p>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="detect.html"><i class="fas fa-camera"></i> Detect</a></li>
+                <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="graph.html"><i class="fas fa-chart-line"></i> Graph</a></li>
+                <li class="active"><a href="activities.html"><i class="fas fa-running"></i> Activities</a></li>
+                <li><a href="music.html"><i class="fas fa-music"></i> Music</a></li>
+            </ul>
+        </nav>
+
+        <main class="activities-page-content card">
+            <h2 class="section-title"><i class="fas fa-puzzle-piece"></i> Saran Aktivitas untuk Kamu</h2>
+            
+            <ul class="activity-list">
+                </ul>
+        </main>
+    </div>
+
+    <script>
+        // 1. Data Aktivitas
+        const allActivities = [
+            {
+                title: "Jalan Santai di Alam",
+                description: "Menghirup udara segar dan menikmati pemandangan bisa meningkatkan mood positif dan mengurangi stres.",
+                icon: "fas fa-walking",
+                moods: ["all", "happy", "neutral", "sad", "calm"]
+            },
+            {
+                title: "Membaca Buku Favorit",
+                description: "Larut dalam cerita yang menarik bisa menjadi pelarian yang menyenangkan dan menenangkan pikiran.",
+                icon: "fas fa-book-reader",
+                moods: ["all", "neutral", "sad", "calm"]
+            },
+            {
+                title: "Melakukan Hobi Kreatif",
+                description: "Menggambar, melukis, menulis, atau bermain musik dapat membantu mengekspresikan diri dan merasa lebih baik.",
+                icon: "fas fa-paint-brush",
+                moods: ["all", "happy", "neutral", "calm"]
+            },
+            {
+                title: "Meditasi atau Mindfulness",
+                description: "Melatih fokus pada saat ini dan pernapasan dapat membantu menenangkan sistem saraf dan meningkatkan kesadaran diri.",
+                icon: "fas fa-meditation",
+                moods: ["all", "neutral", "sad", "angry", "calm", "stressed"]
+            },
+            {
+                title: "Olahraga Intensitas Tinggi (misal Lari)",
+                description: "Salurkan energi berlebih dan lepaskan ketegangan dengan olahraga yang memacu keringat.",
+                icon: "fas fa-dumbbell",
+                moods: ["all", "angry", "stressed", "happy"]
+            },
+            {
+                title: "Mendengarkan Musik yang Membangkitkan Semangat",
+                description: "Putar lagu-lagu favoritmu yang bisa bikin kamu joget dan lupa sama amarah.",
+                icon: "fas fa-music",
+                moods: ["all", "angry", "stressed", "happy"]
+            },
+            {
+                title: "Menulis Jurnal atau Ekspresikan Perasaan",
+                description: "Tuliskan apa yang kamu rasakan di kertas atau ketik. Ini cara sehat buat ngeluarin unek-unek.",
+                icon: "fas fa-pencil-alt",
+                moods: ["all", "angry", "sad", "stressed"]
+            },
+            {
+                title: "Bicara dengan Orang Terpercaya",
+                description: "Curhat ke teman, keluarga, atau profesional bisa bantu kamu merasa didengar dan dapat perspektif baru.",
+                icon: "fas fa-users",
+                moods: ["all", "sad", "angry", "stressed"]
+            },
+            {
+                title: "Menonton Film Komedi",
+                description: "Tertawa bisa melepaskan endorfin dan membantu memperbaiki suasana hati yang buruk.",
+                icon: "fas fa-film",
+                moods: ["all", "happy", "sad", "stressed"]
+            },
+            {
+                title: "Membersihkan atau Merapikan Ruangan",
+                description: "Aktivitas fisik ringan dan melihat hasil yang rapi bisa memberikan kepuasan dan ketenangan.",
+                icon: "fas fa-broom",
+                moods: ["all", "neutral", "stressed", "angry"]
+            }
+        ];
+
+        // 2. Ambil Elemen HTML
+        const activityListContainer = document.querySelector('.activity-list');
+        const pageTitleElement = document.querySelector('.activities-page-content .section-title');
+
+        // 3. Fungsi Buat Nampilin Aktivitas
+        function renderActivities(activitiesToRender) {
+            activityListContainer.innerHTML = ''; 
+            if (activitiesToRender.length === 0) {
+                let message = '<p style="text-align:center; color:#777;">Saat ini belum ada saran aktivitas yang spesifik untuk mood ini.</p>';
+                
+                const allMoodActivities = allActivities.filter(activity => activity.moods.includes("all"));
+                if (allMoodActivities.length > 0) {
+                     message += '<p style="text-align:center; color:#777;">Ini beberapa saran umum yang mungkin cocok:</p>';
+                     activityListContainer.innerHTML = message; // Tampilkan pesan dulu
+                     allMoodActivities.forEach(activity => {
+                        const listItem = document.createElement('li');
+                        listItem.classList.add('activity-item');
+                        listItem.innerHTML = `
+                            <h3><i class="${activity.icon || 'fas fa-star'}"></i> ${activity.title}</h3>
+                            <p>${activity.description}</p>
+                        `;
+                        activityListContainer.appendChild(listItem);
+                    });
+                } else {
+                    activityListContainer.innerHTML = message;
+                }
+                return;
+            }
+            activitiesToRender.forEach(activity => {
+                const listItem = document.createElement('li');
+                listItem.classList.add('activity-item');
+                listItem.innerHTML = `
+                    <h3><i class="${activity.icon || 'fas fa-star'}"></i> ${activity.title}</h3>
+                    <p>${activity.description}</p>
+                `;
+                activityListContainer.appendChild(listItem);
+            });
+        }
+
+        // 4. Fungsi untuk mendapatkan mood dan menampilkan aktivitas
+        function displayActivitiesBasedOnMood() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let currentMood = urlParams.get('mood') || 'all'; 
+            // Nantinya, bisa juga digabung dengan pembacaan dari localStorage
+            // const storedMood = localStorage.getItem('latestMood');
+            // if (storedMood) { currentMood = storedMood; }
+
+
+            if (pageTitleElement) {
+                if (currentMood && currentMood !== "all") {
+                    const moodCapitalized = currentMood.charAt(0).toUpperCase() + currentMood.slice(1);
+                    pageTitleElement.innerHTML = `<i class="fas fa-puzzle-piece"></i> Saran Aktivitas untuk Mood ${moodCapitalized}`;
+                } else {
+                    pageTitleElement.innerHTML = `<i class="fas fa-puzzle-piece"></i> Saran Aktivitas Umum untuk Kamu`;
+                }
+            }
+
+            let filteredActivities;
+            if (currentMood === "all") {
+                filteredActivities = allActivities.filter(activity => activity.moods.includes("all"));
+            } else {
+                // Tampilkan yang spesifik mood itu DAN yang umum ('all')
+                filteredActivities = allActivities.filter(activity => 
+                    activity.moods.includes(currentMood) || activity.moods.includes("all")
+                );
+            }
+            renderActivities(filteredActivities);
+        }
+
+        // 5. Panggil fungsi ini saat halaman pertama kali dimuat
+        window.addEventListener('DOMContentLoaded', displayActivitiesBasedOnMood);
+
+        console.log("Simplified activities.html script loaded.");
+    </script>
+</body>
+</html>
